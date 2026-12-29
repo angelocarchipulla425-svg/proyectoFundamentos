@@ -14,11 +14,11 @@ public class FIFOAlgoritmo implements ReemplazoAlgoritmo {
 
         List<Integer> marcos = new ArrayList<>(numMarcos);
         List<PasoSimulacion> pasos = new ArrayList<>(secuencia.size());
-        int punteroFIFO = 0;
+        int punteroFIFO = 0; // Apunta al marco que entró más antiguo
 
         for (int pagina : secuencia) {
             int indiceExistente = marcos.indexOf(pagina);
-            if (indiceExistente != -1) {
+            if (indiceExistente != -1) { // hit, no cambia el orden FIFO
                 pasos.add(new PasoSimulacion(pagina, marcos, true, null, -1));
                 continue;
             }
@@ -27,12 +27,12 @@ public class FIFOAlgoritmo implements ReemplazoAlgoritmo {
             int indiceReemplazo = -1;
 
             if (marcos.size() < numMarcos) {
-                marcos.add(pagina);
+                marcos.add(pagina); // aún hay espacio libre
             } else {
                 indiceReemplazo = punteroFIFO;
                 reemplazada = marcos.get(indiceReemplazo);
                 marcos.set(indiceReemplazo, pagina);
-                punteroFIFO = (punteroFIFO + 1) % numMarcos;
+                punteroFIFO = (punteroFIFO + 1) % numMarcos; // avance circular
             }
 
             pasos.add(new PasoSimulacion(pagina, marcos, false, reemplazada, indiceReemplazo));

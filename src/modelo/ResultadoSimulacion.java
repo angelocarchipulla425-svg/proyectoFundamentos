@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
+// Resume toda la simulación y calcula metricas al construirlo
 public class ResultadoSimulacion {
     private final String algoritmo;
     private final int marcosIniciales;
@@ -24,6 +25,7 @@ public class ResultadoSimulacion {
         this.secuencia = Collections.unmodifiableList(new ArrayList<>(secuencia));
         this.pasos = Collections.unmodifiableList(new ArrayList<>(pasos));
 
+        // Conteo único de aciertos/fallos para evitar incosistencias con la vista
         int aciertos = 0;
         int fallos = 0;
         for (PasoSimulacion paso : this.pasos) {

@@ -59,7 +59,7 @@ public class OptimoAlgoritmo implements ReemplazoAlgoritmo {
                     break;
                 }
             }
-
+            // si n unca vuelve a aparecer sería candidata ideal para salir
             if (siguienteAparicion == Integer.MAX_VALUE) {
                 return i;
             }

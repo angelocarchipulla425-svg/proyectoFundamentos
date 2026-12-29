@@ -21,13 +21,13 @@ public class LRUAlgoritmo implements ReemplazoAlgoritmo {
 
         List<Integer> marcos = new ArrayList<>(numMarcos);
         List<PasoSimulacion> pasos = new ArrayList<>(secuencia.size());
-        Map<Integer, Integer> ultimoUso = new HashMap<>();
+        Map<Integer, Integer> ultimoUso = new HashMap<>(); // Página -> ultimo indice de tiempo usado
 
         for (int tiempo = 0; tiempo < secuencia.size(); tiempo++) {
             int pagina = secuencia.get(tiempo);
 
             if (marcos.contains(pagina)) {
-                ultimoUso.put(pagina, tiempo);
+                ultimoUso.put(pagina, tiempo); // refresca recencia en acierto
                 pasos.add(new PasoSimulacion(pagina, marcos, true, null, -1));
                 continue;
             }
@@ -38,6 +38,7 @@ public class LRUAlgoritmo implements ReemplazoAlgoritmo {
             if (marcos.size() < numMarcos) {
                 marcos.add(pagina);
             } else {
+                // busca la pagina en marco con el instante de uso mas viejo
                 indiceReemplazo = 0;
                 int menorTiempo = ultimoUso.getOrDefault(marcos.get(0), Integer.MIN_VALUE);
 
